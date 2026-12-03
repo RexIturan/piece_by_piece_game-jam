@@ -5,9 +5,11 @@
 [ext_resource type="Script" uid="uid://b3p1en62y7y5u" path="res://components/character_body_3d.gd" id="3_f0ajh"]
 [ext_resource type="PackedScene" uid="uid://bhl18cn8ahygo" path="res://Assets/models/WorkshopTable.glb" id="4_8m2bk"]
 [ext_resource type="Shader" uid="uid://db0ud8dtcpfpe" path="res://Assets/Shaders/PBP_main.gdshader" id="5_uvla2"]
-[ext_resource type="Texture2D" uid="uid://bkqdlqo7no5mw" path="res://Assets/Textures/WorkshopTable_BaseColor.tga" id="6_w7amn"]
-[ext_resource type="Texture2D" uid="uid://dmic60f4g8nik" path="res://Assets/Textures/WorkshopTable_AO.tga" id="7_uj0g7"]
-[ext_resource type="Texture2D" uid="uid://c4ny4tshchgro" path="res://Assets/Textures/WorkshopTable_Normal.tga" id="8_p3qwl"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/WorkshopTable_BaseColor.tga" id="6_w7amn"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/WorkshopTable_AO.tga" id="7_uj0g7"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/WorkshopTable_Normal.tga" id="8_p3qwl"]
+[ext_resource type="AudioStream" uid="uid://b47xm6vrns6f7" path="res://SoundDemoStuff/LoopableMusicDemoPBPmp3.mp3" id="9_uj0g7"]
+[ext_resource type="AudioStream" uid="uid://y8xnqmatp6f0" path="res://SoundDemoStuff/LoopableAmbiancemp3.mp3" id="10_p3qwl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5edk5"]
 albedo_color = Color(0.6884459, 0.41102174, 0.0867055, 1)
@@ -44,13 +46,16 @@ shader = ExtResource("5_uvla2")
 shader_parameter/albedo_tex = ExtResource("6_w7amn")
 shader_parameter/normal_tex = ExtResource("8_p3qwl")
 shader_parameter/ao_tex = ExtResource("7_uj0g7")
+shader_parameter/uv_scale = Vector2(1, 1)
 shader_parameter/normal_strength = 1.0
 shader_parameter/ao_light_affect = 0.0
 shader_parameter/roughness_value = 0.7
 shader_parameter/metallic_value = 0.0
+shader_parameter/abn_relief_strength = 0.8
+shader_parameter/abn_sample_radius = 1.5
+shader_parameter/abn_roughness_influence = 0.15
 
 [node name="world" type="Node3D" unique_id=966583046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014616847, -0.10384536, 0.13650775)
 
 [node name="environment" type="Node" parent="." unique_id=1223499123]
 
@@ -183,11 +188,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, 0.875)
 shape = SubResource("BoxShape3D_5edk5")
 
 [node name="Ventilation" parent="room/Node3D" unique_id=127871472 instance=ExtResource("2_jtske")]
-transform = Transform3D(5.9934855e-08, -1.1165591e-08, -1.38983, -0.25554413, -1.3715985, 0, -1.3715985, 0.25554413, -6.07514e-08, 5.8086457, -1.666, -1.959217)
+transform = Transform3D(2.197796e-09, -6.087472e-08, -1.38983, -1.393049, -0.050263878, 0, -0.050263878, 1.393049, -6.07514e-08, 5.8086457, -1.666, -1.959217)
 speed = 0.4
 
 [node name="Ventilation2" parent="room/Node3D" unique_id=735442730 instance=ExtResource("2_jtske")]
-transform = Transform3D(-5.9560318e-08, 1.330053e-08, -1.38983, 0.30547956, 1.368153, 0, 1.368153, -0.30547956, -6.07514e-08, 5.8086457, -1.690924, 1.9967827)
+transform = Transform3D(5.2582465e-08, -3.319062e-08, -1.38983, -0.7623208, -1.2079207, 0, -1.2079207, 0.7623208, -6.07514e-08, 5.8086457, -1.690924, 1.9967827)
 speed = -0.2
 
 [node name="lights" type="Node3D" parent="room/Node3D" unique_id=1592951706]
@@ -243,7 +248,7 @@ shape = 2
 material = SubResource("FogMaterial_4efk5")
 
 [node name="camera rig" type="Node3D" parent="." unique_id=897543768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.9701123, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 1.9701126, 0)
 
 [node name="orbit" type="Node3D" parent="camera rig" unique_id=1856633502]
 transform = Transform3D(0.66262007, 0, -0.7489557, 0, 1, 0, 0.7489557, 0, 0.66262007, 0, 0, 0)
@@ -271,7 +276,18 @@ current = true
 [node name="WorkshopTable" parent="." unique_id=907894528 instance=ExtResource("4_8m2bk")]
 transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, 0.9504101, 1.6962011, -3.3333468)
 
-[node name="WorkshopTableLow1" parent="WorkshopTable" index="0" unique_id=1089970757]
+[node name="WorkshopTableLow1" parent="WorkshopTable" index="0" unique_id=1837833918]
 material_override = SubResource("ShaderMaterial_pbi4p")
+
+[node name="Music" type="AudioStreamPlayer3D" parent="." unique_id=527581144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2792842, 1.044122, -2.3182845)
+stream = ExtResource("9_uj0g7")
+autoplay = true
+parameters/looping = false
+
+[node name="Ambiance" type="AudioStreamPlayer3D" parent="." unique_id=1209037911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2792845, 1.0441219, -2.3182845)
+stream = ExtResource("10_p3qwl")
+autoplay = true
 
 [editable path="WorkshopTable"]
