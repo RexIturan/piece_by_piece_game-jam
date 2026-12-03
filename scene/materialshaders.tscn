@@ -1,10 +1,24 @@
 [gd_scene format=3 uid="uid://dcg3lehmk8n2s"]
 
 [ext_resource type="PackedScene" uid="uid://bhl18cn8ahygo" path="res://Assets/models/WorkshopTable.glb" id="1_o23gg"]
+[ext_resource type="ArrayMesh" uid="uid://c0gpwy2kceywj" path="res://Assets/models/RoundWindow.obj" id="2_8b45c"]
 [ext_resource type="Shader" uid="uid://db0ud8dtcpfpe" path="res://Assets/Shaders/PBP_main.gdshader" id="2_wqmi2"]
-[ext_resource type="Texture2D" uid="uid://bwxf2lgtr7p0b" path="res://Assets/Textures/BaseColor.tga" id="3_o23gg"]
-[ext_resource type="Texture2D" uid="uid://mu07amd0eoxa" path="res://Assets/Textures/AO.tga" id="4_wqmi2"]
-[ext_resource type="Texture2D" uid="uid://cm13osrie0xv0" path="res://Assets/Textures/Normal.tga" id="5_8b45c"]
+[ext_resource type="Texture2D" uid="uid://bkqdlqo7no5mw" path="res://Assets/Textures/T_WorkshopTable_BaseColor.tga" id="3_o23gg"]
+[ext_resource type="Texture2D" uid="uid://dmic60f4g8nik" path="res://Assets/Textures/T_WorkshopTable_AO.tga" id="4_wqmi2"]
+[ext_resource type="Texture2D" uid="uid://c4ny4tshchgro" path="res://Assets/Textures/T_WorkshopTable_Normal.tga" id="5_8b45c"]
+[ext_resource type="Material" uid="uid://ccrbvqcmo05sp" path="res://Assets/Materials/M_ProceduralMetal.tres" id="6_wqmi2"]
+[ext_resource type="Material" uid="uid://cfcopi41e6ip3" path="res://Assets/Materials/M_ProceduralMetalWindow.tres" id="7_jk0vx"]
+
+[sub_resource type="Environment" id="Environment_wqmi2"]
+background_color = Color(0.8732984, 0.8732984, 0.8732984, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35686275, 0.6, 0.50980395, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wqmi2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wqmi2"]
+size = Vector3(9.75, 1, 11.75)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3qf70"]
 render_priority = 0
@@ -12,30 +26,133 @@ shader = ExtResource("2_wqmi2")
 shader_parameter/albedo_tex = ExtResource("3_o23gg")
 shader_parameter/normal_tex = ExtResource("5_8b45c")
 shader_parameter/ao_tex = ExtResource("4_wqmi2")
+shader_parameter/uv_scale = Vector2(1, 1)
 shader_parameter/normal_strength = 1.0
 shader_parameter/ao_light_affect = 1.0
 shader_parameter/roughness_value = 1.0
 shader_parameter/metallic_value = 0.0
-
-[sub_resource type="Sky" id="Sky_o23gg"]
-
-[sub_resource type="Environment" id="Environment_m35tw"]
-background_mode = 2
-sky = SubResource("Sky_o23gg")
+shader_parameter/abn_relief_strength = 0.8
+shader_parameter/abn_sample_radius = 1.5
+shader_parameter/abn_roughness_influence = 0.15
 
 [node name="LookdevLab" type="Node3D" unique_id=1776021489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.947565, 5.0791264, -4.094053)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2100405358]
-transform = Transform3D(-2.76895e-08, -0.7737739, 0.633462, -3.382273e-08, 0.633462, 0.7737739, -1, -4.0427697e-16, -4.3711395e-08, 2.621911, 4.639909, 0)
+transform = Transform3D(-2.0909546e-08, -0.87816674, 0.47835478, -3.838588e-08, 0.47835478, 0.87816674, -1, -1.7763568e-15, -4.3711385e-08, -17.069424, 9.128931, 0)
+fov = 60.0
 
-[node name="WorkshopTable" parent="." unique_id=874575825 instance=ExtResource("1_o23gg")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1547790863]
+environment = SubResource("Environment_wqmi2")
 
-[node name="WorkshopTableLow1" parent="WorkshopTable" index="0" unique_id=1089970757]
-transform = Transform3D(0.9999262, -0.0053621065, -0.010898907, -0.010862699, 0.006735846, -0.9999183, 0.005435082, 0.9999629, 0.006677102, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=704372533]
+transform = Transform3D(-0.07763265, -0.27028066, -0.9596466, -0.434867, -0.8569795, 0.27654448, -0.897142, 0.43878746, -0.05100653, -37.49526, 21.99381, -6.48783)
+light_color = Color(0.95686275, 0.96862745, 0.50980395, 1)
+light_energy = 2.708
+light_angular_distance = 3.62
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.27
+shadow_normal_bias = 9.218
+shadow_transmittance_bias = -0.24
+shadow_blur = 0.154
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1417799619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.994146, 5.7978325, 0)
+light_color = Color(0.6420896, 0.8392898, 0.69666004, 1)
+light_energy = 0.618
+omni_range = 327.886
+omni_attenuation = 0.617
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=127941383]
+transform = Transform3D(-0.10506651, 0, -0.99446523, 0, 1, 0, 0.99446523, 0, -0.10506651, -7.551161, 6.8125257, -41.199345)
+light_color = Color(0.6420896, 0.8392898, 0.69666004, 1)
+light_energy = 0.9
+light_size = 25.95
+light_specular = 2.17
+light_bake_mode = 0
+omni_range = 21.044
+omni_attenuation = -0.531
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=394744330]
+transform = Transform3D(-0.10506651, 0, -0.99446523, 0, 1, 0, 0.99446523, 0, -0.10506651, 4.5170555, 12.051524, -34.981266)
+light_color = Color(0.6420896, 0.8392898, 0.69666004, 1)
+light_energy = 0.9
+light_size = 25.95
+light_specular = 2.17
+light_bake_mode = 0
+omni_range = 21.044
+omni_attenuation = -0.531
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1268546282]
+transform = Transform3D(29.847086, 0, -0.8956667, 0, 27.125, 0, 0.89566654, 0, 27.15392, 1.107, -25.900688, 0)
+visible = false
+material_override = ExtResource("6_wqmi2")
+mesh = SubResource("PlaneMesh_wqmi2")
+skeleton = NodePath("../room 02")
+
+[node name="room 02" type="CSGBox3D" parent="." unique_id=1910359944]
+transform = Transform3D(0.08534734, 0, 5.971494, 0, 5.425, 0, -5.432926, 0, 0.09380785, 1.107, 18.555, 0)
+material_override = ExtResource("6_wqmi2")
+size = Vector3(10, 10, 10)
+
+[node name="Window_cutout" type="CSGCylinder3D" parent="room 02" unique_id=2020326706]
+transform = Transform3D(2.4661622, -3.7252903e-09, -2.220446e-16, 0, -1.07799366e-07, 2.466162, -3.7252903e-09, -2.4661622, -1.0779939e-07, -0.17922737, -2.0860505, -4.2961392)
+operation = 2
+height = 1.1611328
+sides = 12
+
+[node name="Window_cutout2" type="CSGCylinder3D" parent="room 02" unique_id=319826400]
+transform = Transform3D(-1.0779939e-07, 2.4661624, 0, 1.0779939e-07, 0, 2.4661624, 2.4661624, 1.0779938e-07, -1.0779938e-07, 4.822397, -1.6237, -1.8961797)
+operation = 2
+height = 0.64868164
+sides = 12
+
+[node name="Window_cutout3" type="CSGCylinder3D" parent="room 02" unique_id=1998057891]
+transform = Transform3D(-1.0779939e-07, 2.4661624, 0, 1.0779939e-07, 0, 2.4661624, 2.4661624, 1.0779938e-07, -1.0779938e-07, 4.822397, -1.7072942, 1.9645982)
+operation = 2
+height = 0.64868164
+sides = 12
+
+[node name="InsideBox" type="CSGBox3D" parent="room 02" unique_id=1942216455]
+operation = 2
+size = Vector3(9, 9, 9)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="room 02" unique_id=34884089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.75, 0.875)
+size = Vector3(3.5, 4, 3.25)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="room 02" unique_id=523936394]
+transform = Transform3D(1.0000001, 0, -1.8626451e-09, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.41381547, -6.327221, 0.8781986)
+operation = 2
+radius = 1.3618164
+height = 3.9379883
+sides = 24
+
+[node name="collider" type="Node3D" parent="room 02" unique_id=2013515292]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="room 02/collider" unique_id=1916881960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="room 02/collider/StaticBody3D" unique_id=319147865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, 0.875)
+shape = SubResource("BoxShape3D_wqmi2")
+
+[node name="WorkshopTable" parent="room 02" unique_id=874575825 instance=ExtResource("1_o23gg")]
+transform = Transform3D(0.002890781, 0, -0.18401748, 0, 0.1843318, 0, 0.16742097, 0, 0.0026300622, -0.0032000947, -3.2294466, -0.18533501)
+
+[node name="WorkshopTableLow1" parent="room 02/WorkshopTable" index="0" unique_id=1089970757]
+transform = Transform3D(0.99993396, -0.005133688, -0.010278754, -0.010245547, 0.0064536356, -0.9999266, 0.005199641, 0.99996597, 0.0064006117, -19.148926, -0.06044388, 0)
 material_override = SubResource("ShaderMaterial_3qf70")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1595662492]
-environment = SubResource("Environment_m35tw")
+[node name="CSGSphere3D" type="CSGSphere3D" parent="room 02" unique_id=1931364975]
+transform = Transform3D(1.0000002, 0, -3.7252903e-09, 0, 1.0000001, 0, 9.313226e-10, 0, 1.0000001, 0, -2.1914382, 0)
 
-[editable path="WorkshopTable"]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=368368816]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -18.991755, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=153139144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45761323)
+material_override = ExtResource("7_jk0vx")
+mesh = ExtResource("2_8b45c")
+
+[editable path="room 02/WorkshopTable"]

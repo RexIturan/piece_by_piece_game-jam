@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cfcopi41e6ip3"]
+
+[ext_resource type="Shader" uid="uid://db0ud8dtcpfpe" path="res://Assets/Shaders/PBP_main.gdshader" id="1_sjo57"]
+[ext_resource type="Texture2D" uid="uid://dgil30mgwsfgk" path="res://Assets/Textures/T_ProceduralMetal_BaseColor.tga" id="2_vqcq7"]
+[ext_resource type="Texture2D" uid="uid://dtpfig5jkjykj" path="res://Assets/Textures/T_ProceduralMetal_AO.tga" id="3_7267i"]
+[ext_resource type="Texture2D" uid="uid://bjh6yahjsjhwh" path="res://Assets/Textures/T_ProceduralMetal_Normal.tga" id="4_eh3cc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_sjo57")
+shader_parameter/uv_scale = Vector2(2, 1)
+shader_parameter/albedo_tex = ExtResource("2_vqcq7")
+shader_parameter/normal_tex = ExtResource("4_eh3cc")
+shader_parameter/ao_tex = ExtResource("3_7267i")
+shader_parameter/normal_strength = 1.0
+shader_parameter/ao_light_affect = 1.0
+shader_parameter/roughness_value = 0.7
+shader_parameter/metallic_value = 0.0

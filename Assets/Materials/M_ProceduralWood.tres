@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0urk0vpr85qu"]
+
+[ext_resource type="Shader" uid="uid://db0ud8dtcpfpe" path="res://Assets/Shaders/PBP_main.gdshader" id="1_hvlgb"]
+[ext_resource type="Texture2D" uid="uid://dxjtw01vq3va0" path="res://Assets/Textures/T_ProceduralWood_BaseColor.tga" id="2_n1yae"]
+[ext_resource type="Texture2D" uid="uid://outv3jhdltc1" path="res://Assets/Textures/T_ProceduralWood_AO.tga" id="3_iklbu"]
+[ext_resource type="Texture2D" uid="uid://cf2dhmf237jxp" path="res://Assets/Textures/T_ProceduralWood_Normal.tga" id="4_pb7fe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hvlgb")
+shader_parameter/albedo_tex = ExtResource("2_n1yae")
+shader_parameter/normal_tex = ExtResource("4_pb7fe")
+shader_parameter/ao_tex = ExtResource("3_iklbu")
+shader_parameter/uv_scale = Vector2(2, 2)
+shader_parameter/normal_strength = 1.0
+shader_parameter/ao_light_affect = 1.0
+shader_parameter/roughness_value = 0.7
+shader_parameter/metallic_value = 0.0
+shader_parameter/facet_scale = 30.0
+shader_parameter/facet_stretch = Vector3(1, 1, 1)
+shader_parameter/normal_coord_mix = 0.530000025175
+shader_parameter/facet_smoothness = 0.98000004515297
+shader_parameter/facet_strength = 0.2270000107825
+shader_parameter/light_threshold = 0.12000002944999999
+shader_parameter/light_softness = 0.23000001022648
+shader_parameter/midtone_brightness = 0.3050000144875
+shader_parameter/terminator_tint = Color(0.45, 0.65, 0.28, 1)
+shader_parameter/terminator_strength = 0.110000005225
+shader_parameter/spec_threshold = 0.1250000059375
+shader_parameter/spec_softness = 0.00999999977648
+shader_parameter/spec_strength = 0.57200002717

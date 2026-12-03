@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkqdlqo7no5mw"
-path.s3tc="res://.godot/imported/WorkshopTable_BaseColor.tga-3d8d129a8d80ba1ae1ee1d6b1de2116b.s3tc.ctex"
+uid="uid://d3ctuf2fu8l2u"
+path.s3tc="res://.godot/imported/T_ProceduralMetal_Metallic.tga-9434ebaae93a1712d763325eedf3aae6.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Textures/WorkshopTable_BaseColor.tga"
-dest_files=["res://.godot/imported/WorkshopTable_BaseColor.tga-3d8d129a8d80ba1ae1ee1d6b1de2116b.s3tc.ctex"]
+source_file="res://Assets/Textures/T_ProceduralMetal_Metallic.tga"
+dest_files=["res://.godot/imported/T_ProceduralMetal_Metallic.tga-9434ebaae93a1712d763325eedf3aae6.s3tc.ctex"]
 
 [params]
 

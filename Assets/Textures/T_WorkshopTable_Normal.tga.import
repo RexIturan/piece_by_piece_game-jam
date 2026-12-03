@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmic60f4g8nik"
-path.s3tc="res://.godot/imported/WorkshopTable_AO.tga-0549adb5b9c443ead88d91df9465ab37.s3tc.ctex"
+uid="uid://c4ny4tshchgro"
+path.s3tc="res://.godot/imported/T_WorkshopTable_Normal.tga-c67d1136f8da634a808ce928266e168f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Textures/WorkshopTable_AO.tga"
-dest_files=["res://.godot/imported/WorkshopTable_AO.tga-0549adb5b9c443ead88d91df9465ab37.s3tc.ctex"]
+source_file="res://Assets/Textures/T_WorkshopTable_Normal.tga"
+dest_files=["res://.godot/imported/T_WorkshopTable_Normal.tga-c67d1136f8da634a808ce928266e168f.s3tc.ctex"]
 
 [params]
 
@@ -22,7 +22,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
